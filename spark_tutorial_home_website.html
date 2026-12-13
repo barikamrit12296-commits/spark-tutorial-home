@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPARK TUTORIAL HOME | Where Learning Begins</title>
+    
+    <!-- Google Fonts: Hind Siliguri, Noto Sans Bengali, Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0F294A',
+                            light: '#1A3E6C',
+                            dark: '#091A30'
+                        },
+                        gold: {
+                            DEFAULT: '#F59E0B',
+                            light: '#FBBF24',
+                            dark: '#D97706'
+                        },
+                        offwhite: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', '"Noto Sans Bengali"', '"Inter"', 'sans-serif'],
+                        display: ['"Poppins"', '"Hind Siliguri"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle animations and utilities */
+        .hero-pattern {
+            background-color: #0F294A;
+            background-image: radial-gradient(rgba(245, 158, 11, 0.12) 1px, transparent 1px),
+                              radial-gradient(rgba(255, 255, 255, 0.06) 1px, #0F294A 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+        }
+    </style>
+</head>
+<body class="bg-offwhite text-slate-800 font-sans antialiased selection:bg-gold selection:text-navy">
+
+    <!-- ==================== 1. NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-50 bg-navy/95 backdrop-blur-md text-white shadow-lg border-b border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Brand Logo & Name -->
+                <a href="#home" class="flex items-center space-x-3 group">
+                    <!-- Custom Crest Emblem SVG matching Brand Identity -->
+                    <div class="w-12 h-12 rounded-full bg-white p-0.5 flex items-center justify-center shadow-md border-2 border-gold group-hover:scale-105 transition-transform">
+                        <svg viewBox="0 0 100 100" class="w-full h-full">
+                            <circle cx="50" cy="50" r="46" fill="#0F294A" stroke="#F59E0B" stroke-width="4"/>
+                            <!-- Open Book -->
+                            <path d="M24 62 Q37 56 50 63 Q63 56 76 62 L76 42 Q63 36 50 43 Q37 36 24 42 Z" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-linejoin="round"/>
+                            <line x1="50" y1="43" x2="50" y2="63" stroke="#F59E0B" stroke-width="3"/>
+                            <!-- Torch / Spark Flame -->
+                            <path d="M46 66 L54 66 L52 46 L48 46 Z" fill="#F59E0B"/>
+                            <path d="M50 22 C43 32 43 40 50 45 C57 40 57 32 50 22 Z" fill="#FBBF24"/>
+                            <!-- Stars -->
+                            <circle cx="22" cy="50" r="2.5" fill="#F59E0B"/>
+                            <circle cx="78" cy="50" r="2.5" fill="#F59E0B"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block font-display font-extrabold text-lg sm:text-xl tracking-wide text-white leading-tight">
+                            SPARK TUTORIAL HOME
+                        </span>
+                        <span class="block text-xs sm:text-sm font-medium text-gold tracking-wider">
+                            Where Learning Begins
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-7 text-base font-medium">
+                    <a href="#home" class="text-white hover:text-gold transition-colors py-2">হোম <span class="text-xs text-slate-300">(Home)</span></a>
+                    <a href="#courses" class="text-white hover:text-gold transition-colors py-2">কোর্সমূহ <span class="text-xs text-slate-300">(Courses)</span></a>
+                    <a href="#features" class="text-white hover:text-gold transition-colors py-2">বিশেষত্ব <span class="text-xs text-slate-300">(Features)</span></a>
+                    <a href="#admission" class="text-white hover:text-gold transition-colors py-2">অনলাইন ভর্তি <span class="text-xs text-slate-300">(Admission)</span></a>
+                    <a href="#contact" class="text-white hover:text-gold transition-colors py-2">যোগাযোগ <span class="text-xs text-slate-300">(Contact)</span></a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="p-3 rounded-xl text-white hover:bg-navy-light focus:outline-none focus:ring-2 focus:ring-gold">
+                        <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-dark border-t border-gold/20 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-navy-light hover:text-gold transition">
+                <i class="fa-solid fa-house w-6 text-gold"></i> হোম (Home)
+            </a>
+            <a href="#courses" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-navy-light hover:text-gold transition">
+                <i class="fa-solid fa-book-open w-6 text-gold"></i> কোর্সমূহ (Courses)
+            </a>
+            <a href="#features" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-navy-light hover:text-gold transition">
+                <i class="fa-solid fa-star w-6 text-gold"></i> বিশেষত্ব (Features)
+            </a>
+            <a href="#admission" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-navy-light hover:text-gold transition">
+                <i class="fa-solid fa-file-signature w-6 text-gold"></i> অনলাইন ভর্তি (Admission)
+            </a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-navy-light hover:text-gold transition">
+                <i class="fa-solid fa-phone-volume w-6 text-gold"></i> যোগাযোগ (Contact)
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="home" class="hero-pattern relative overflow-hidden text-white pt-12 pb-20 lg:py-24">
+        <!-- Decorative Ambient Glows -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 -left-24 w-80 h-80 bg-blue-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Main Content -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <!-- Admission Badge -->
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 bg-red-600/95 border border-gold/60 text-white px-4 py-2 rounded-full text-sm sm:text-base font-semibold shadow-lg">
+                        <span class="flex h-2.5 w-2.5 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gold"></span>
+                        </span>
+                        <span>🎓 ভর্তি চলছে! • ADMISSION OPEN</span>
+                        <span class="bg-navy text-gold px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-bold">
+                            ক্লাস I - XII • ১ম থেকে দ্বাদশ শ্রেণি
+                        </span>
+                    </div>
+
+                    <!-- Bold Headline & Tagline -->
+                    <div class="space-y-2">
+                        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-tight">
+                            SPARK <span class="text-gold">TUTORIAL</span> HOME
+                        </h1>
+                        <p class="font-display italic text-xl sm:text-2xl lg:text-3xl text-gold-light font-semibold">
+                            "Where Learning Begins"
+                        </p>
+                    </div>
+
+                    <!-- Description -->
+                    <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        পশ্চিমবঙ্গ বোর্ডের (WBBSE &amp; WBCHSE) পাঠ্যক্রম অনুযায়ী ১ম থেকে দ্বাদশ শ্রেণি পর্যন্ত শিক্ষার্থীদের সঠিক গাইডলাইন, মজবুত বেসিক এবং বোর্ড পরীক্ষায় সেরা সাফল্যের বিশ্বস্ত ঠিকানা। যত্নশীল ও অভিজ্ঞ শিক্ষকের তত্ত্বাবধানে প্রতিটি শিক্ষার্থীর সুপ্ত মেধার বিকাশে আমরা অঙ্গীকারবদ্ধ।
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#admission" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gold hover:bg-gold-light text-navy font-bold text-base sm:text-lg px-7 py-4 rounded-2xl shadow-xl shadow-gold/20 transition-all transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            <span>অনলাইনে ভর্তির আবেদন করুন</span>
+                        </a>
+                        <a href="tel:+919635959728" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 border-2 border-gold/70 text-white font-semibold text-base sm:text-lg px-7 py-4 rounded-2xl backdrop-blur-sm transition-all">
+                            <i class="fa-solid fa-phone text-gold"></i>
+                            <span>কল করুন: +91 9635959728</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Trust Highlights -->
+                    <div class="pt-4 grid grid-cols-3 gap-4 border-t border-white/15 max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-bold text-gold">I – XII</p>
+                            <p class="text-xs sm:text-sm text-slate-300">সকল শ্রেণির ব্যাচ</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-bold text-gold">১০০%</p>
+                            <p class="text-xs sm:text-sm text-slate-300">ব্যক্তিগত যত্ন (Care)</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-bold text-gold">নিয়মিত</p>
+                            <p class="text-xs sm:text-sm text-slate-300">সাপ্তাহিক মক টেস্ট</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Visual Crest & Academic Highlights Card -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md bg-gradient-to-b from-navy-light to-navy-dark border-2 border-gold/40 rounded-3xl p-8 shadow-2xl text-center space-y-6">
+                        <!-- Top Ribbon -->
+                        <div class="inline-block bg-gold/20 text-gold border border-gold/40 px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase">
+                            Academic Session • শিক্ষাবর্ষ
+                        </div>
+
+                        <!-- Large Emblem Illustration -->
+                        <div class="w-36 h-36 mx-auto bg-white rounded-full p-2 shadow-xl border-4 border-gold flex items-center justify-center">
+                            <svg viewBox="0 0 120 120" class="w-full h-full">
+                                <circle cx="60" cy="60" r="56" fill="#0F294A" stroke="#F59E0B" stroke-width="4"/>
+                                <!-- Wreath accents -->
+                                <path d="M26 78 C18 62 20 42 32 30" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+                                <path d="M94 78 C102 62 100 42 88 30" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+                                <!-- Open Book -->
+                                <path d="M30 74 Q45 67 60 75 Q75 67 90 74 L90 48 Q75 41 60 49 Q45 41 30 48 Z" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linejoin="round"/>
+                                <line x1="60" y1="49" x2="60" y2="75" stroke="#F59E0B" stroke-width="3.5"/>
+                                <!-- Torch -->
+                                <path d="M55 82 L65 82 L63 54 L57 54 Z" fill="#F59E0B"/>
+                                <path d="M60 22 C50 35 50 46 60 52 C70 46 70 35 60 22 Z" fill="#FBBF24"/>
+                                <!-- Bottom Banner -->
+                                <rect x="34" y="88" width="52" height="14" rx="7" fill="#F59E0B"/>
+                                <text x="60" y="98" text-anchor="middle" fill="#0F294A" font-size="9" font-weight="800" font-family="Poppins, sans-serif">SUCCESS • GROW</text>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <h2 class="font-display font-bold text-2xl text-white">SPARK TUTORIAL HOME</h2>
+                            <p class="text-gold text-sm font-medium mt-1">সীমিত আসন সংখ্যা • আজই যোগাযোগ করুন!</p>
+                        </div>
+
+                        <div class="bg-navy/80 rounded-2xl p-4 border border-white/10 text-left space-y-2.5 text-sm">
+                            <div class="flex items-center gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-gold/20 text-gold flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-check"></i>
+                                </span>
+                                <span>সহজবোধ্য স্টাডি মেটেরিয়াল ও সাজেশন</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-gold/20 text-gold flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-check"></i>
+                                </span>
+                                <span>দুর্বল শিক্ষার্থীদের জন্য স্পেশাল ক্লাস</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-gold/20 text-gold flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-check"></i>
+                                </span>
+                                <span>অভিভাবকদের সাথে নিয়মিত ফলাফল শেয়ার</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. COURSES SECTION (কোর্সমূহ) ==================== -->
+    <section id="courses" class="py-16 lg:py-24 bg-offwhite">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <span class="inline-block bg-navy/10 text-navy font-bold px-4 py-1.5 rounded-full text-sm">
+                    📚 আমাদের পাঠ্যক্রম • Academic Courses
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-navy">
+                    কোর্সমূহ <span class="text-gold-dark">(Courses Offered)</span>
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    শিক্ষার্থীদের বয়স ও শ্রেণি অনুযায়ী পৃথক ব্যাচ এবং বিষয়ভিত্তিক যত্নশীল পাঠদানের ব্যবস্থা।
+                </p>
+            </div>
+
+            <!-- 3 Course Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Card 1: Class 1 - 8 -->
+                <div class="card-hover bg-white rounded-3xl shadow-md hover:shadow-xl border border-slate-200/80 overflow-hidden flex flex-col">
+                    <div class="bg-navy p-6 text-white relative">
+                        <div class="w-14 h-14 rounded-2xl bg-gold text-navy flex items-center justify-center text-2xl shadow-md mb-4">
+                            <i class="fa-solid fa-shapes"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold">Foundation Batch</span>
+                        <h3 class="text-2xl font-bold mt-1">ক্লাস ১ - ৮ <span class="text-base font-normal text-slate-300">(Class I - VIII)</span></h3>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+                        <div class="space-y-3">
+                            <div class="inline-block bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1 rounded-lg text-sm font-semibold">
+                                সকল বিষয় (All Subjects)
+                            </div>
+                            <p class="text-slate-600 leading-relaxed">
+                                <strong class="text-navy">বেসিক মজবুত করার বিশেষ ক্লাস:</strong> ছোটবেলা থেকেই প্রতিটি বিষয়ের মূল ধারণা (Concept) স্পষ্ট করা, হাতের লেখা ও পড়াশোনার প্রতি আগ্রহ তৈরি করা হয়।
+                            </p>
+                            <ul class="space-y-2 text-sm text-slate-700 pt-2">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-gold-dark"></i> বাংলা, ইংরেজি, গণিত ও পরিবেশ/বিজ্ঞান</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-gold-dark"></i> স্কুলের প্রতিদিনের হোমওয়ার্ক ও পরীক্ষার প্রস্তুতি</li>
+                            </ul>
+                        </div>
+                        <a href="#admission" onclick="selectCourse('ক্লাস ১ - ৮ (Class I - VIII)')" class="block w-full text-center bg-slate-100 hover:bg-navy hover:text-white text-navy font-bold py-3.5 rounded-xl transition-colors">
+                            এই কোর্সে ভর্তি হন <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2: Class 9 - 10 -->
+                <div class="card-hover bg-white rounded-3xl shadow-md hover:shadow-xl border-2 border-gold overflow-hidden flex flex-col relative">
+                    <div class="bg-gradient-to-r from-navy to-navy-light p-6 text-white relative">
+                        <div class="w-14 h-14 rounded-2xl bg-gold text-navy flex items-center justify-center text-2xl shadow-md mb-4">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold">Madhyamik / Board Prep</span>
+                        <h3 class="text-2xl font-bold mt-1">ক্লাস ৯ - ১০ <span class="text-base font-normal text-slate-300">(Class IX - X)</span></h3>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+                        <div class="space-y-3">
+                            <div class="inline-block bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1 rounded-lg text-sm font-semibold">
+                                কলা বিভাগ ও অন্যান্য বিষয়
+                            </div>
+                            <p class="text-slate-600 leading-relaxed">
+                                <strong class="text-navy">মাধ্যমিক / বোর্ড পরীক্ষার পূর্ণাঙ্গ প্রস্তুতি:</strong> সিলেবাস ভিত্তিক গভীর আলোচনা, প্রশ্নোত্তর লেখার কৌশল এবং টেস্ট পেপার সমাধানের মাধ্যমে বোর্ড পরীক্ষার সেরা প্রস্তুতি।
+                            </p>
+                            <ul class="space-y-2 text-sm text-slate-700 pt-2">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-gold-dark"></i> অধ্যায়ভিত্তিক নোটস ও মডেল প্রশ্নোত্তর</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-gold-dark"></i> মাধ্যমিক প্যাটার্ন অনুযায়ী নিয়মিত মক টেস্ট</li>
+                            </ul>
+                        </div>
+                        <a href="#admission" onclick="selectCourse('ক্লাস ৯ - ১০ (Class IX - X)')" class="block w-full text-center bg-gold hover:bg-gold-light text-navy font-bold py-3.5 rounded-xl shadow-md transition-colors">
+                            এই কোর্সে ভর্তি হন <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3: Class 11 - 12 -->
+                <div class="card-hover bg-white rounded-3xl shadow-md hover:shadow-xl border border-slate-200/80 overflow-hidden flex flex-col">
+                    <div class="bg-navy p-6 text-white relative">
+                        <div class="w-14 h-14 rounded-2xl bg-gold text-navy flex items-center justify-center text-2xl shadow-md mb-4">
+                            <i class="fa-solid fa-feather-pointed"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold">Higher Secondary (HS)</span>
+                        <h3 class="text-2xl font-bold mt-1">ক্লাস ১১ - ১২ <span class="text-base font-normal text-slate-300">(Class XI - XII)</span></h3>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+                        <div class="space-y-3">
+                            <div class="inline-block bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1 rounded-lg text-sm font-semibold">
+                                কলা বিভাগ (Arts Stream)
+                            </div>
+                            <p class="text-slate-600 leading-relaxed">
+                                উচ্চমাধ্যমিক কলা বিভাগের শিক্ষার্থীদের জন্য বিশেষজ্ঞ নির্দেশনা ও সহজবোধ্য নোটস সহ পূর্ণাঙ্গ পাঠদান:
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <span class="bg-navy text-white px-3 py-1.5 rounded-lg text-sm font-medium">📜 ইতিহাস (History)</span>
+                                <span class="bg-navy text-white px-3 py-1.5 rounded-lg text-sm font-medium">🕉️ সংস্কৃত (Sanskrit)</span>
+                                <span class="bg-navy text-white px-3 py-1.5 rounded-lg text-sm font-medium">📖 বাংলা (Bengali)</span>
+                            </div>
+                        </div>
+                        <a href="#admission" onclick="selectCourse('ক্লাস ১১ - ১২ (Class XI - XII - কলা বিভাগ)')" class="block w-full text-center bg-slate-100 hover:bg-navy hover:text-white text-navy font-bold py-3.5 rounded-xl transition-colors">
+                            এই কোর্সে ভর্তি হন <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. FEATURES SECTION (আমাদের বিশেষত্বসমূহ) ==================== -->
+    <section id="features" class="py-16 lg:py-24 bg-white border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <span class="inline-block bg-amber-100 text-amber-900 font-bold px-4 py-1.5 rounded-full text-sm">
+                    ✨ কেন আমরাই সেরা • Why Choose Us
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-navy">
+                    আমাদের বিশেষত্বসমূহ <span class="text-gold-dark">(Our Features)</span>
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    শিক্ষার্থীদের সার্বিক উন্নতি এবং অভিভাবকদের নিশ্চিন্ত রাখার জন্য আমাদের বিশেষ ব্যবস্থাসমূহ।
+                </p>
+            </div>
+
+            <!-- 4 Main Feature Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Feature 1 -->
+                <div class="card-hover bg-offwhite rounded-3xl p-7 border border-slate-200/80 shadow-sm">
+                    <div class="w-14 h-14 rounded-2xl bg-navy text-gold flex items-center justify-center text-2xl mb-5 shadow-md">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-2">
+                        অভিজ্ঞ ও যত্নশীল শিক্ষক
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        অভিজ্ঞ ও যত্নশীল শিক্ষক দ্বারা ক্লাস পরিচালনা। প্রতিটি বিষয় সহজ ও প্রাঞ্জল ভাষায় বোঝানো হয় যাতে শিক্ষার্থীরা ভয় না পেয়ে আনন্দের সাথে শেখে।
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="card-hover bg-offwhite rounded-3xl p-7 border border-slate-200/80 shadow-sm">
+                    <div class="w-14 h-14 rounded-2xl bg-navy text-gold flex items-center justify-center text-2xl mb-5 shadow-md">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-2">
+                        আলাদা নজর (Individual Care)
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        প্রতিটি শিক্ষার্থীর প্রতি আলাদা নজর এবং পড়াশোনায় পিছিয়ে পড়া বা দুর্বল শিক্ষার্থীদের জন্য অতিরিক্ত স্পেশাল ক্লাসের ব্যবস্থা।
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="card-hover bg-offwhite rounded-3xl p-7 border border-slate-200/80 shadow-sm">
+                    <div class="w-14 h-14 rounded-2xl bg-navy text-gold flex items-center justify-center text-2xl mb-5 shadow-md">
+                        <i class="fa-solid fa-file-pen"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-2">
+                        নিয়মিত মক টেস্ট (Mock Test)
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        নিয়মিত সাপ্তাহিক ও মাসিক মক টেস্ট গ্রহণ এবং মূল্যায়নের পর অভিভাবকদের সাথে সরাসরি ফলাফল শেয়ার করা হয়।
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="card-hover bg-offwhite rounded-3xl p-7 border border-slate-200/80 shadow-sm">
+                    <div class="w-14 h-14 rounded-2xl bg-navy text-gold flex items-center justify-center text-2xl mb-5 shadow-md">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-2">
+                        স্টাডি মেটেরিয়াল ও সাজেশন
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        সহজবোধ্য স্টাডি মেটেরিয়াল ও সাজেশন প্রদান। পাশাপাশি সীমিত আসন সংখ্যা ও মনোরম শিক্ষার পরিবেশ নিশ্চিত করা হয়।
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- 5th Feature Highlight Banner -->
+            <div class="mt-8 bg-gradient-to-r from-navy via-navy-light to-navy rounded-2xl p-6 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg border border-gold/30">
+                <div class="flex items-center gap-4 text-center sm:text-left">
+                    <div class="w-12 h-12 rounded-xl bg-gold text-navy flex items-center justify-center text-xl flex-shrink-0 mx-auto sm:mx-0">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-lg sm:text-xl font-bold text-gold">সীমিত আসন সংখ্যা ও মনোরম শিক্ষার পরিবেশ</h4>
+                        <p class="text-slate-200 text-sm sm:text-base">প্রতিটি ব্যাচে সীমিত সংখ্যক শিক্ষার্থী নেওয়া হয় যাতে প্রত্যেকে সমান গুরুত্ব পায়।</p>
+                    </div>
+                </div>
+                <a href="#admission" class="flex-shrink-0 bg-gold hover:bg-gold-light text-navy font-bold px-6 py-3 rounded-xl transition shadow">
+                    আসন বুক করুন
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 5. ONLINE ADMISSION FORM SECTION ==================== -->
+    <section id="admission" class="py-16 lg:py-24 bg-offwhite">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center mb-10 space-y-3">
+                <span class="inline-block bg-navy text-gold font-bold px-4 py-1.5 rounded-full text-sm">
+                    📝 Admission Inquiry • অনলাইন ভর্তি
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-navy">
+                    অনলাইন ভর্তির আবেদন <span class="text-gold-dark">(Admission Form)</span>
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    নিচের ফর্মটি পূরণ করে সাবমিট করুন অথবা সরাসরি হোয়াটসঅ্যাপে পাঠিয়ে দিন।
+                </p>
+            </div>
+
+            <!-- Form Container -->
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+                <!-- Top Accent Bar -->
+                <div class="bg-navy px-6 py-4 flex items-center justify-between border-b-4 border-gold">
+                    <span class="text-white font-bold text-base sm:text-lg">SPARK TUTORIAL HOME — আবেদন পত্র</span>
+                    <span class="text-gold text-xs sm:text-sm font-semibold">সেশন ২০২৬-২৭</span>
+                </div>
+
+                <!-- Validation Error Alert Box (Hidden by default) -->
+                <div id="form-error-box" class="hidden mx-6 mt-6 p-4 rounded-xl bg-red-50 border border-red-300 text-red-700 text-sm flex items-center gap-3">
+                    <i class="fa-solid fa-circle-exclamation text-lg"></i>
+                    <span id="form-error-text">অনুগ্রহ করে প্রয়োজনীয় সকল ঘর পূরণ করুন।</span>
+                </div>
+
+                <!-- Admission Form -->
+                <form id="admission-form" class="p-6 sm:p-10 space-y-6" novalidate>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        
+                        <!-- Student Name -->
+                        <div>
+                            <label for="studentName" class="block text-sm font-bold text-navy mb-2">
+                                শিক্ষার্থীর নাম (Student Name) <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="studentName" name="studentName" required placeholder="শিক্ষার্থীর পুরো নাম লিখুন"
+                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-navy focus:ring-2 focus:ring-gold/50 outline-none transition bg-offwhite/50">
+                        </div>
+
+                        <!-- Class Selection -->
+                        <div>
+                            <label for="studentClass" class="block text-sm font-bold text-navy mb-2">
+                                শ্রেণি নির্বাচন করুন (Select Class) <span class="text-red-500">*</span>
+                            </label>
+                            <select id="studentClass" name="studentClass" required
+                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-navy focus:ring-2 focus:ring-gold/50 outline-none transition bg-offwhite/50">
+                                <option value="">-- শ্রেণি বেছে নিন --</option>
+                                <option value="ক্লাস ১ - ৮ (Class I - VIII)">ক্লাস ১ - ৮ (Class I - VIII)</option>
+                                <option value="ক্লাস ৯ - ১০ (Class IX - X)">ক্লাস ৯ - ১০ (Class IX - X)</option>
+                                <option value="ক্লাস ১১ - ১২ (Class XI - XII - কলা বিভাগ)">ক্লাস ১১ - ১২ (Class XI - XII - কলা বিভাগ)</option>
+                            </select>
+                        </div>
+
+                        <!-- Subjects -->
+                        <div class="sm:col-span-2">
+                            <label for="subjects" class="block text-sm font-bold text-navy mb-2">
+                                পঠিতব্য বিষয়সমূহ (Subjects) <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="subjects" name="subjects" required placeholder="যেমন: সকল বিষয় / ইতিহাস, সংস্কৃত, বাংলা ইত্যাদি"
+                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-navy focus:ring-2 focus:ring-gold/50 outline-none transition bg-offwhite/50">
+                            <!-- Quick Subject Chips -->
+                            <div class="flex flex-wrap gap-2 mt-2.5">
+                                <button type="button" onclick="addSubject('সকল বিষয়')" class="text-xs bg-slate-100 hover:bg-navy hover:text-white text-slate-700 px-3 py-1.5 rounded-lg border border-slate-200 transition">+ সকল বিষয়</button>
+                                <button type="button" onclick="addSubject('ইতিহাস (History)')" class="text-xs bg-slate-100 hover:bg-navy hover:text-white text-slate-700 px-3 py-1.5 rounded-lg border border-slate-200 transition">+ ইতিহাস</button>
+                                <button type="button" onclick="addSubject('সংস্কৃত (Sanskrit)')" class="text-xs bg-slate-100 hover:bg-navy hover:text-white text-slate-700 px-3 py-1.5 rounded-lg border border-slate-200 transition">+ সংস্কৃত</button>
+                                <button type="button" onclick="addSubject('বাংলা (Bengali)')" class="text-xs bg-slate-100 hover:bg-navy hover:text-white text-slate-700 px-3 py-1.5 rounded-lg border border-slate-200 transition">+ বাংলা</button>
+                            </div>
+                        </div>
+
+                        <!-- Guardian Name -->
+                        <div>
+                            <label for="guardianName" class="block text-sm font-bold text-navy mb-2">
+                                অভিভাবকের নাম (Guardian Name) <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="guardianName" name="guardianName" required placeholder="পিতা বা মাতার নাম লিখুন"
+                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-navy focus:ring-2 focus:ring-gold/50 outline-none transition bg-offwhite/50">
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div>
+                            <label for="phoneNumber" class="block text-sm font-bold text-navy mb-2">
+                                মোবাইল নম্বর (Phone / WhatsApp) <span class="text-red-500">*</span>
+                            </label>
+                            <input type="tel" id="phoneNumber" name="phoneNumber" required placeholder="+91 XXXXX XXXXX"
+                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-navy focus:ring-2 focus:ring-gold/50 outline-none transition bg-offwhite/50">
+                        </div>
+
+                        <!-- Address -->
+                        <div class="sm:col-span-2">
+                            <label for="address" class="block text-sm font-bold text-navy mb-2">
+                                সম্পূর্ণ ঠিকানা (Address) <span class="text-red-500">*</span>
+                            </label>
+                            <textarea id="address" name="address" rows="2" required placeholder="গ্রাম / পাড়া, পোস্ট অফিস, পিন কোড লিখুন"
+                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-navy focus:ring-2 focus:ring-gold/50 outline-none transition bg-offwhite/50"></textarea>
+                        </div>
+
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="pt-2">
+                        <button type="submit" class="w-full bg-navy hover:bg-navy-light text-white font-bold text-lg py-4 px-8 rounded-2xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-3 border-b-4 border-gold">
+                            <i class="fa-solid fa-paper-plane text-gold"></i>
+                            <span>আবেদন জমা দিন (Submit Application)</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Instant Confirmation Summary Card (Hidden until form submit) -->
+                <div id="confirmation-card" class="hidden p-6 sm:p-10 bg-emerald-50/60 border-t border-emerald-200 space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-2xl flex-shrink-0 shadow">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-navy">আপনার আবেদন তথ্য প্রস্তুত!</h3>
+                            <p class="text-slate-600 text-sm sm:text-base mt-1">
+                                নিচে আপনার পূরণকৃত তথ্যের সারাংশ দেওয়া হলো। দ্রুত ভর্তি নিশ্চিত করতে এখনই WhatsApp-এ তথ্যগুলো পাঠিয়ে দিন।
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Summary Details Box -->
+                    <div id="summary-details" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2.5 text-sm sm:text-base">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+
+                    <!-- Action Buttons: Send via WhatsApp & Edit Form -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a id="whatsapp-send-btn" href="#" target="_blank" rel="noopener noreferrer"
+                            class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold text-base sm:text-lg py-4 px-6 rounded-2xl shadow-lg flex items-center justify-center gap-3 transition">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>WhatsApp-এ পাঠান (+91 9635959728)</span>
+                        </a>
+                        <button type="button" id="edit-form-btn"
+                            class="bg-white hover:bg-slate-100 text-navy font-semibold py-4 px-6 rounded-2xl border border-slate-300 transition">
+                            <i class="fa-solid fa-pen mr-1"></i> তথ্য পরিবর্তন করুন
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. CONTACT & FOOTER SECTION ==================== -->
+    <footer id="contact" class="bg-navy text-white pt-16 pb-8 border-t-4 border-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/15">
+                
+                <!-- Brand Info -->
+                <div class="space-y-4">
+                    <div>
+                        <h3 class="font-display font-extrabold text-2xl text-white">SPARK TUTORIAL HOME</h3>
+                        <p class="text-gold font-medium text-sm">Where Learning Begins</p>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        ১ম থেকে দ্বাদশ শ্রেণি (Class I – XII) পর্যন্ত প্রতিটি শিক্ষার্থীর সঠিক দিকনির্দেশনা ও উজ্জ্বল ভবিষ্যৎ গড়ার বিশ্বস্ত প্রতিষ্ঠান।
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <a href="https://wa.me/919635959728" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+                            class="w-11 h-11 rounded-xl bg-green-600 hover:bg-green-500 text-white flex items-center justify-center text-xl transition shadow">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                        <a href="tel:+919635959728" aria-label="Call Us"
+                            class="w-11 h-11 rounded-xl bg-gold hover:bg-gold-light text-navy flex items-center justify-center text-lg transition shadow">
+                            <i class="fa-solid fa-phone"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="space-y-4">
+                    <h4 class="text-lg font-bold text-gold">দ্রুত লিংক (Quick Links)</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li><a href="#home" class="hover:text-gold transition"><i class="fa-solid fa-angle-right text-gold mr-2"></i>হোম (Home)</a></li>
+                        <li><a href="#courses" class="hover:text-gold transition"><i class="fa-solid fa-angle-right text-gold mr-2"></i>কোর্সমূহ (Class I - XII)</a></li>
+                        <li><a href="#features" class="hover:text-gold transition"><i class="fa-solid fa-angle-right text-gold mr-2"></i>আমাদের বিশেষত্বসমূহ</a></li>
+                        <li><a href="#admission" class="hover:text-gold transition"><i class="fa-solid fa-angle-right text-gold mr-2"></i>অনলাইন ভর্তির আবেদন</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Details -->
+                <div class="space-y-4">
+                    <h4 class="text-lg font-bold text-gold">যোগাযোগ (Contact Us)</h4>
+                    <div class="space-y-3 text-sm text-slate-200">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-gold text-lg mt-1"></i>
+                            <span>ঠিকানা: আপনার নিকটবর্তী শাখা (যোগাযোগ করুন)</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone-volume text-gold text-lg"></i>
+                            <a href="tel:+919635959728" class="hover:text-gold font-semibold text-base transition">
+                                +91 9635959728
+                            </a>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-green-400 text-lg"></i>
+                            <a href="https://wa.me/919635959728?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%2C%20SPARK%20TUTORIAL%20HOME-%E0%A6%8F%20%E0%A6%AD%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%BF%20%E0%A6%B8%E0%A6%82%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A4%20%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition">
+                                WhatsApp-এ মেসেজ করুন
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Copyright -->
+            <div class="pt-6 text-center text-xs sm:text-sm text-slate-400 flex flex-col sm:flex-row justify-between items-center gap-2">
+                <p>&copy; 2026 <strong class="text-white">SPARK TUTORIAL HOME</strong>. সর্বস্বত্ব সংরক্ষিত।</p>
+                <p class="text-gold/80">Where Learning Begins • Class I – XII</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Quick Button for Mobile & Desktop -->
+    <a href="https://wa.me/919635959728?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%2C%20SPARK%20TUTORIAL%20HOME-%E0%A6%8F%20%E0%A6%AD%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%BF%20%E0%A6%B8%E0%A6%82%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A4%20%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4"
+        target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
+        class="fixed bottom-5 right-5 z-40 bg-green-600 hover:bg-green-700 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-3xl transition-transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            } else {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            }
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // 2. Helper: Pre-select course from Course Cards
+        function selectCourse(courseValue) {
+            const classSelect = document.getElementById('studentClass');
+            if (classSelect) {
+                classSelect.value = courseValue;
+            }
+        }
+
+        // 3. Helper: Quick Subject Tag Adder
+        function addSubject(subjectName) {
+            const subjectInput = document.getElementById('subjects');
+            const currentVal = subjectInput.value.trim();
+            if (!currentVal) {
+                subjectInput.value = subjectName;
+            } else if (!currentVal.includes(subjectName)) {
+                subjectInput.value = currentVal + ', ' + subjectName;
+            }
+        }
+
+        // 4. Online Admission Form Submission & WhatsApp Integration
+        const admissionForm = document.getElementById('admission-form');
+        const errorBox = document.getElementById('form-error-box');
+        const errorText = document.getElementById('form-error-text');
+        const confirmationCard = document.getElementById('confirmation-card');
+        const summaryDetails = document.getElementById('summary-details');
+        const whatsappSendBtn = document.getElementById('whatsapp-send-btn');
+        const editFormBtn = document.getElementById('edit-form-btn');
+
+        admissionForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const studentName = document.getElementById('studentName').value.trim();
+            const studentClass = document.getElementById('studentClass').value.trim();
+            const subjects = document.getElementById('subjects').value.trim();
+            const guardianName = document.getElementById('guardianName').value.trim();
+            const phoneNumber = document.getElementById('phoneNumber').value.trim();
+            const address = document.getElementById('address').value.trim();
+
+            // Basic validation without using alert()
+            if (!studentName || !studentClass || !subjects || !guardianName || !phoneNumber || !address) {
+                errorText.textContent = 'অনুগ্রহ করে তারকাচিহ্নিত (*) প্রতিটি ঘর সঠিকভাবে পূরণ করুন।';
+                errorBox.classList.remove('hidden');
+                errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            errorBox.classList.add('hidden');
+
+            // Populate Summary Card safely using DOM elements
+            summaryDetails.innerHTML = '';
+            const fields = [
+                { label: 'শিক্ষার্থীর নাম', value: studentName },
+                { label: 'শ্রেণি (Class)', value: studentClass },
+                { label: 'বিষয়সমূহ', value: subjects },
+                { label: 'অভিভাবকের নাম', value: guardianName },
+                { label: 'মোবাইল নম্বর', value: phoneNumber },
+                { label: 'ঠিকানা', value: address }
+            ];
+
+            fields.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'flex flex-col sm:flex-row sm:justify-between border-b border-slate-100 pb-2 last:border-none last:pb-0';
+                
+                const labelEl = document.createElement('span');
+                labelEl.className = 'font-semibold text-slate-600';
+                labelEl.textContent = item.label + ':';
+                
+                const valEl = document.createElement('span');
+                valEl.className = 'font-bold text-navy';
+                valEl.textContent = item.value;
+                
+                row.appendChild(labelEl);
+                row.appendChild(valEl);
+                summaryDetails.appendChild(row);
+            });
+
+            // Build formatted WhatsApp message
+            const waMessage =
+                `🎓 *নতুন ভর্তির আবেদন — SPARK TUTORIAL HOME*\n` +
+                `━━━━━━━━━━━━━━━━━━━━\n` +
+                `👤 *শিক্ষার্থীর নাম:* ${studentName}\n` +
+                `📚 *শ্রেণি:* ${studentClass}\n` +
+                `📖 *বিষয়সমূহ:* ${subjects}\n` +
+                `👨‍👩‍👦 *অভিভাবকের নাম:* ${guardianName}\n` +
+                `📞 *মোবাইল নম্বর:* ${phoneNumber}\n` +
+                `📍 *ঠিকানা:* ${address}\n` +
+                `━━━━━━━━━━━━━━━━━━━━\n` +
+                `অনুগ্রহ করে ভর্তির পরবর্তী তথ্য জানাবেন।`;
+
+            const waUrl = `https://wa.me/919635959728?text=${encodeURIComponent(waMessage)}`;
+            whatsappSendBtn.href = waUrl;
+
+            // Show Confirmation Card & Hide Form
+            admissionForm.classList.add('hidden');
+            confirmationCard.classList.remove('hidden');
+            confirmationCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // Allow editing the form again
+        editFormBtn.addEventListener('click', () => {
+            confirmationCard.classList.add('hidden');
+            admissionForm.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
